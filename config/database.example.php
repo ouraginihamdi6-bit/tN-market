@@ -1,9 +1,9 @@
 <?php
-// Example configuration: copy this file to database.php and fill real values locally.
+// Duplicate as database.php (ignored by Git) and add credentials from your hosting control panel.
 return [
-    'host' => 'sql200.infinityfree.com',
+    'host' => 'YOUR_MYSQL_HOST',
     'port' => 3306,
-    'database' => 'if0_43586576_shopitn',
-    'username' => 'if0_43586576',
-    'password' => '',
+    'database' => 'YOUR_DATABASE_NAME',
+    'username' => 'YOUR_DATABASE_USER',
+    'password' => 'YOUR_DATABASE_PASSWORD',
 ];

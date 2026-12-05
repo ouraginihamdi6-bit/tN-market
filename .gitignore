@@ -1,7 +1,5 @@
 # Tounsi Market
-
 /vendor/
-/vendor/**
 config/database.php
 .env
 .env.*

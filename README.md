@@ -1,25 +1,28 @@
 # Tounsi Market
 
-Marketplace tunisien responsive en PHP 8 + MySQL.
+سوق تونسي للمنتجات المادية، بواجهة عربية RTL وتواصل مباشر بين الحريف والتاجر. مبني بـ PHP 8 وMySQL (PDO).
 
-## Fonctionnalités prévues
-- Inscription et connexion vendeurs
-- Profil magasin
-- Produits, catégories, villes
-- Recherche et filtres
-- Contact vendeur via WhatsApp ou téléphone
-- Interface arabe RTL
-- Devise TND
+## الموجود حاليًا
+- واجهة رئيسية responsive مع تصنيفات وأحدث المنتجات.
+- بحث وتصفية حسب التصنيف والولاية وصفحة تفاصيل المنتج.
+- إنشاء حساب تاجر، دخول، لوحة متجر ونشر المنتجات.
+- روابط اتصال مباشرة بالهاتف وواتساب.
+- حماية CSRF، تشفير كلمات السر، واستعلامات PDO المحضّرة.
 
-## Configuration locale
-1. Importer `database/schema.sql` dans MySQL.
-2. Copier `config/database.example.php` vers `config/database.php`.
-3. Renseigner les identifiants MySQL dans `config/database.php`.
-4. Servir le dossier `public/` avec PHP:
+## إعداد MySQL
+1. أنشئ قاعدة MySQL في لوحة الاستضافة، ثم استورد `database/schema.sql` عبر phpMyAdmin.
+2. انسخ `config/database.example.php` إلى `config/database.php` (هذا الملف مستثنى من Git).
+3. ضع قيم host واسم القاعدة واسم المستخدم وكلمة السر من لوحة الاستضافة في `config/database.php`.
+4. اجعل مجلد `public/` هو document root، أو انقل محتوياته إلى مجلد الموقع العام مع إبقاء `config/` خارج مجلد الويب.
+5. تأكد أن PHP 8 وامتداد `pdo_mysql` مفعّلان.
+
+مثال للتطوير المحلي:
 
 ```bash
-php -S localhost:8080 -t public
+php -S 127.0.0.1:8080 -t public
 ```
 
-## Sécurité
-Ne jamais publier `config/database.php` ou les identifiants réels.
+ثم افتح `http://127.0.0.1:8080`.
+
+## ملاحظة بيانات الاتصال
+لم تُضف أي كلمة مرور أو بيانات سرية إلى المستودع. لا تضع `config/database.php` في GitHub ولا ترسل كلمة مرور قاعدة البيانات في المحادثة. لا أستطيع تنفيذ اتصال فعلي بقاعدة استضافتك من GitHub؛ يلزم إدخال البيانات في ملف الإعداد على الاستضافة نفسها.
