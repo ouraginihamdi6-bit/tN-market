@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__ . '/includes/bootstrap.php';if(empty($_SESSION['user_id'])){header('Location: ../customer-login.php');exit;}if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$_SESSION=[];session_destroy();header('Location: ../index.php');exit;}$stmt=db()->prepare("SELECT id,name,email FROM users WHERE id=? AND role='customer'");$stmt->execute([(int)$_SESSION['user_id']]);if(!$stmt->fetch()){header('Location: ../customer-login.php');exit;}
